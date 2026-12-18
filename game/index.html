@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — Duel of Three Lanes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table-glow"></div>
+
+  <header id="keeper-bar">
+    <div class="fighter" id="keeper-card">
+      <div class="portrait keeper-portrait" aria-hidden="true"><span class="lantern-eye"></span></div>
+      <div class="fighter-meta">
+        <div class="fighter-name">THE KEEPER <span class="fighter-tag">open hand · read &amp; counter</span></div>
+        <div class="life-row"><span class="life-label">LIFE</span><span id="keeper-life" class="life-num">20</span><span id="keeper-hearts" class="hearts"></span></div>
+      </div>
+    </div>
+    <div id="keeper-hand" class="mini-hand" aria-label="Keeper hand, face up"></div>
+    <div id="round-box">
+      <div id="round-label">ROUND 1 / 7</div>
+      <div id="score-label">SCORE 0</div>
+    </div>
+  </header>
+
+  <main id="arena">
+    <section id="lanes" aria-label="Three lanes"></section>
+    <aside id="sidebar">
+      <div id="intent-box">
+        <div class="side-title">⚠ KEEPER'S INTENT</div>
+        <div id="intent-text">The Keeper watches your lanes…</div>
+      </div>
+      <div id="combo-box">
+        <div class="side-title">COMBOS</div>
+        <ul>
+          <li><b class="c-ember">▲ Home suit</b> +2 in its lane</li>
+          <li><b>Pair</b> same suit in a lane +3</li>
+          <li><b>Trio</b> all 3 suits in a lane +5</li>
+          <li><b>Run</b> 3 powers in a row +4</li>
+        </ul>
+      </div>
+      <div id="log-box"><div class="side-title">DUEL LOG</div><div id="log"></div></div>
+      <button id="end-turn" type="button">END TURN ⏎</button>
+      <div id="hint">Click a card, then a lane.<br>Keys 1–7 pick · Q W E play · Enter ends</div>
+    </aside>
+  </main>
+
+  <footer id="player-bar">
+    <div class="fighter" id="player-card">
+      <div class="portrait player-portrait" aria-hidden="true"><span class="lantern-eye"></span></div>
+      <div class="fighter-meta">
+        <div class="fighter-name">YOU · LANTERN BEARER</div>
+        <div class="life-row"><span class="life-label">LIFE</span><span id="player-life" class="life-num">20</span><span id="player-hearts" class="hearts"></span></div>
+        <div id="energy-row"><span class="life-label">TIDE</span><span id="energy-pips"></span><span id="energy-num"></span></div>
+      </div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="deck-box"><div id="deck-pile" aria-hidden="true">✦</div><div id="deck-count">DECK 24</div></div>
+  </footer>
+
+  <div id="banner" class="hidden"></div>
+  <div id="fx-layer"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-lanterns" aria-hidden="true"><span>🏮</span><span>🏮</span><span>🏮</span></div>
+    <h1>LANTERN&nbsp;TIDE</h1>
+    <p class="subtitle">DUEL OF THREE LANES</p>
+    <p class="title-rules">Out-light the Keeper lane by lane. Win a lane, deal its margin as damage.<br>
+    His hand lies <b>face up</b> — read his intent, bait his counter, then combo:<br>
+    <b class="c-ember">▲ Ember</b> · <b class="c-tide">● Tide</b> · <b class="c-leaf">◆ Leaf</b> — home suits, pairs, trios &amp; runs all stack.</p>
+    <div id="title-cards"></div>
+    <button id="start-btn" type="button">▶ &nbsp;LIGHT THE LANTERNS</button>
+    <p class="title-keys">Mouse or keys 1–7 + Q W E · Enter ends your turn · 7 rounds, 20 life</p>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div id="end-emoji" aria-hidden="true">🏮</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">↻ &nbsp;DUEL AGAIN</button>
+  </section>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
